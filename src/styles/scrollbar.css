@@ -1,0 +1,35 @@
+/*
+ * Native scrollbars are hidden so they never reserve a gutter (which pushed
+ * content left and clipped the right edge). A thin violet-to-cyan overlay
+ * indicator is drawn only while scrolling; see main.tsx.
+ */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+.kindred-scroll-thumb {
+  position: fixed;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #8b5cf6, #06b6d4);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Mobile PWA safe-area & native touch feel */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html,
+body {
+  height: 100dvh;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
